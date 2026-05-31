@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Emergency Girlfriend Recovery System ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+    width:100vw;
+    height:100vh;
+    background:
+    linear-gradient(135deg,#0f172a,#1e1b4b,#3b0764);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+/* BACKGROUND */
+
+.bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:0;
+}
+
+.glow{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:0.22;
+    animation:moveGlow 12s ease-in-out infinite alternate;
+}
+
+.glow1{
+    width:400px;
+    height:400px;
+    background:#8b5cf6;
+    top:-120px;
+    left:-100px;
+}
+
+.glow2{
+    width:350px;
+    height:350px;
+    background:#ec4899;
+    bottom:-100px;
+    right:-100px;
+}
+
+.glow3{
+    width:260px;
+    height:260px;
+    background:#06b6d4;
+    top:45%;
+    left:45%;
+}
+
+@keyframes moveGlow{
+
+    from{
+        transform:translate(0,0) scale(1);
+    }
+
+    to{
+        transform:translate(35px,-20px) scale(1.1);
+    }
+}
+
+.particle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.15);
+    animation:floatParticle linear infinite;
+}
+
+@keyframes floatParticle{
+
+    0%{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-10vh);
+        opacity:0;
+    }
+}
+
+/* MAIN CONTAINER */
+
+.container{
+    position:relative;
+    z-index:2;
+    width:92%;
+    max-width:1000px;
+    height:90vh;
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(18px);
+    border-radius:35px;
+    border:1px solid rgba(255,255,255,0.08);
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:25px;
+    box-shadow:0 0 50px rgba(0,0,0,0.25);
+}
+
+.screen{
+    width:100%;
+    height:100%;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    animation:fadeIn 1s ease;
+}
+
+.active{
+    display:flex;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ACCESS SCREEN */
+
+.bigText{
+    font-size:2rem;
+    font-weight:700;
+    color:#fbcfe8;
+}
+
+.smallText{
+    margin-top:20px;
+    line-height:2;
+    color:#e9d5ff;
+    font-size:1.05rem;
+}
+
+/* HEART */
+
+.heartWrap{
+    position:relative;
+    width:220px;
+    height:220px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    animation:heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.08);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+
+.heart{
+    position:relative;
+    width:120px;
+    height:120px;
+    background:#ff4d88;
+    transform:rotate(-45deg);
+    box-shadow:0 0 40px rgba(255,77,136,0.5);
+    transition:0.1s;
+}
+
+.heart::before,
+.heart::after{
+    content:'';
+    position:absolute;
+    width:120px;
+    height:120px;
+    background:#ff4d88;
+    border-radius:50%;
+}
+
+.heart::before{
+    top:-60px;
+    left:0;
+}
+
+.heart::after{
+    left:60px;
+    top:0;
+}
+
+/* FACE */
+
+.face{
+    position:absolute;
+    transform:rotate(45deg);
+    top:18px;
+    left:18px;
+    z-index:5;
+}
+
+.eye{
+    position:absolute;
+    width:12px;
+    height:18px;
+    background:#111;
+    border-radius:50%;
+    transition:0.1s;
+}
+
+.eye1{
+    top:18px;
+    left:18px;
+}
+
+.eye2{
+    top:18px;
+    left:58px;
+}
+
+.tear{
+    position:absolute;
+    width:6px;
+    height:18px;
+    background:#7dd3fc;
+    border-radius:10px;
+    animation:tearDrop 1.2s infinite;
+}
+
+.tear1{
+    top:35px;
+    left:22px;
+}
+
+.tear2{
+    top:35px;
+    left:62px;
+    animation-delay:0.6s;
+}
+
+@keyframes tearDrop{
+
+    0%{
+        opacity:0;
+        transform:translateY(0);
+    }
+
+    50%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:0;
+        transform:translateY(18px);
+    }
+}
+
+.mouth{
+    position:absolute;
+    width:30px;
+    height:15px;
+    border-bottom:4px solid #111;
+    border-radius:50%;
+    top:52px;
+    left:30px;
+}
+
+/* MESSAGE */
+
+.message{
+    margin-top:20px;
+    line-height:2;
+    color:#fce7f3;
+    font-size:1.15rem;
+    max-width:700px;
+}
+
+/* LOADING */
+
+.bar{
+    width:500px;
+    max-width:90%;
+    height:18px;
+    background:rgba(255,255,255,0.08);
+    border-radius:50px;
+    overflow:hidden;
+    margin-top:30px;
+}
+
+.progress{
+    width:0%;
+    height:100%;
+    background:linear-gradient(to right,#ec4899,#8b5cf6);
+    transition:0.5s;
+}
+
+.loadingText{
+    margin-top:25px;
+    line-height:2;
+    color:#fbcfe8;
+}
+
+/* PROBABILITY */
+
+.percent{
+    margin-top:25px;
+    font-size:5rem;
+    font-weight:700;
+    color:#f9a8d4;
+    animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.08);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+
+/* VIDEO */
+
+#videoScreen{
+    position:relative;
+}
+
+.dancer{
+    position:absolute;
+    font-size:2.5rem;
+    animation:dance 2s infinite ease-in-out;
+    opacity:0.7;
+}
+
+@keyframes dance{
+
+    0%{
+        transform:translateY(0) rotate(0deg);
+    }
+
+    25%{
+        transform:translateY(-20px) rotate(-10deg);
+    }
+
+    50%{
+        transform:translateY(0) rotate(10deg);
+    }
+
+    75%{
+        transform:translateY(-15px) rotate(-8deg);
+    }
+
+    100%{
+        transform:translateY(0) rotate(0deg);
+    }
+}
+
+.d1{top:10%;left:8%;}
+.d2{top:20%;right:10%;animation-delay:0.4s;}
+.d3{bottom:15%;left:12%;animation-delay:0.8s;}
+.d4{bottom:18%;right:12%;animation-delay:1.2s;}
+.d5{top:45%;left:4%;animation-delay:1.5s;}
+.d6{top:45%;right:4%;animation-delay:0.7s;}
+
+.spotlight{
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:radial-gradient(circle, rgba(255,255,255,0.18), transparent 70%);
+    filter:blur(30px);
+    z-index:0;
+}
+
+video{
+    width:88%;
+    max-width:760px;
+    max-height:72vh;
+    border-radius:30px;
+    box-shadow:
+    0 0 30px rgba(255,255,255,0.12),
+    0 0 60px rgba(236,72,153,0.2);
+    position:relative;
+    z-index:2;
+}
+
+/* ENDING */
+
+.finalHeart{
+    font-size:8rem;
+    animation:pulse 1s infinite;
+}
+
+.endText{
+    margin-top:20px;
+    font-size:1.5rem;
+    color:#fbcfe8;
+    line-height:2;
+}
+
+/* BUTTONS */
+
+.buttons{
+    margin-top:35px;
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+button{
+    padding:14px 28px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    font-family:'Poppins',sans-serif;
+    font-size:1rem;
+    transition:0.3s;
+}
+
+.forgive{
+    background:linear-gradient(to right,#ec4899,#8b5cf6);
+    color:white;
+}
+
+.forgive:hover{
+    transform:scale(1.08);
+}
+
+.angry{
+    background:white;
+    color:#111;
+    position:relative;
+}
+
+.shake{
+    animation:shake 0.5s;
+}
+
+@keyframes shake{
+
+    0%{transform:translateX(0);}
+    25%{transform:translateX(-10px);}
+    50%{transform:translateX(10px);}
+    75%{transform:translateX(-10px);}
+    100%{transform:translateX(0);}
+}
+
+@media(max-width:768px){
+
+    .bigText{
+        font-size:1.5rem;
+    }
+
+    .message{
+        font-size:1rem;
+    }
+
+    .percent{
+        font-size:3.5rem;
+    }
+
+    video{
+        width:95%;
+    }
+
+    .finalHeart{
+        font-size:6rem;
+    }
+
+    .endText{
+        font-size:1.2rem;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+
+    <div class="glow glow1"></div>
+    <div class="glow glow2"></div>
+    <div class="glow glow3"></div>
+
+</div>
+
+<div class="container">
+
+    <!-- ACCESS SCREEN -->
+
+    <div class="screen active" id="accessScreen">
+
+        <div class="bigText">
+            Accessing girlfriend emotions...
+        </div>
+
+        <div class="smallText" id="accessText">
+            initializing...
+        </div>
+
+    </div>
+
+    <!-- HEART SCREEN -->
+
+    <div class="screen" id="heartScreen">
+
+        <div class="heartWrap">
+
+            <div class="heart" id="heart">
+
+                <div class="face">
+
+                    <div class="eye eye1"></div>
+                    <div class="eye eye2"></div>
+
+                    <div class="tear tear1"></div>
+                    <div class="tear tear2"></div>
+
+                    <div class="mouth"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="message">
+
+            i wont do that again 😭
+            <br><br>
+            please don't stay angry at me babyyy
+
+        </div>
+
+    </div>
+
+    <!-- LOADING -->
+
+    <div class="screen" id="loadingScreen">
+
+        <div class="message">
+
+            I guess you are still angry...
+            <br>
+            let me try something else.
+
+        </div>
+
+        <div class="bar">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <div class="loadingText" id="loadingText"></div>
+
+    </div>
+
+    <!-- PROBABILITY -->
+
+    <div class="screen" id="probabilityScreen">
+
+        <div class="message">
+            Calculating forgiveness probability...
+        </div>
+
+        <div class="percent" id="percent">
+            3%
+        </div>
+
+    </div>
+
+    <!-- VIDEO -->
+
+    <div class="screen" id="videoScreen">
+
+        <div class="spotlight"></div>
+
+        <div class="dancer d1">🕺</div>
+        <div class="dancer d2">💃</div>
+        <div class="dancer d3">🕺</div>
+        <div class="dancer d4">💃</div>
+        <div class="dancer d5">🎉</div>
+        <div class="dancer d6">✨</div>
+
+        <video id="video" autoplay controls>
+            <source src="./video.mp4" type="video/mp4">
+        </video>
+
+    </div>
+
+    <!-- END -->
+
+    <div class="screen" id="endingScreen">
+
+        <div class="finalHeart">
+            😘❤️
+        </div>
+
+        <div class="endText">
+
+            okay jokes aside...
+            <br><br>
+
+            i really hate when you're upset because of me.
+            <br><br>
+
+            come back now? ❤️
+
+        </div>
+
+        <div class="buttons">
+
+            <button class="forgive">
+                FORGIVE HIM ❤️
+            </button>
+
+            <button class="angry" id="angryBtn">
+                stay angry 😤
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* PARTICLES */
+
+const bg = document.querySelector(".bg");
+
+for(let i=0;i<40;i++){
+
+    const particle = document.createElement("div");
+
+    particle.classList.add("particle");
+
+    const size = Math.random()*10 + 4;
+
+    particle.style.width = size + "px";
+    particle.style.height = size + "px";
+
+    particle.style.left = Math.random()*100 + "vw";
+
+    particle.style.animationDuration = (Math.random()*10 + 10) + "s";
+
+    particle.style.animationDelay = Math.random()*5 + "s";
+
+    bg.appendChild(particle);
+}
+
+/* ACCESS FLOW */
+
+const accessText = document.getElementById("accessText");
+
+setTimeout(()=>{
+    accessText.innerHTML = "ERROR: forgiveness permission denied.";
+},1800);
+
+setTimeout(()=>{
+    accessText.innerHTML = "Launching emergency boyfriend recovery mode...";
+},3800);
+
+setTimeout(()=>{
+    switchScreen("accessScreen","heartScreen");
+},5800);
+
+/* HEART FOLLOW CURSOR */
+
+const heart = document.getElementById("heart");
+
+document.addEventListener("mousemove",(e)=>{
+
+    const x = (window.innerWidth/2 - e.pageX)/60;
+    const y = (window.innerHeight/2 - e.pageY)/60;
+
+    heart.style.transform = `rotate(-45deg) translate(${-x}px,${-y}px)`;
+});
+
+/* HEART TO LOADING */
+
+setTimeout(()=>{
+
+    switchScreen("heartScreen","loadingScreen");
+
+    startRepair();
+
+},10500);
+
+/* LOADING */
+
+function startRepair(){
+
+    const progress = document.getElementById("progress");
+
+    const loadingText = document.getElementById("loadingText");
+
+    const messages = [
+
+        "Scanning relationship damage... 💔",
+        "Removing boyfriend stupidity and sleep... 🧠",
+        "Installing better communication... 🛠️",
+        "Loading extra cuddles... 🧸",
+        "Generating apology... ❤️",
+        "Repair complete... 😭"
+
+    ];
+
+    let width = 0;
+    let i = 0;
+
+    const interval = setInterval(()=>{
+
+        width += 17;
+
+        progress.style.width = width + "%";
+
+        if(i < messages.length){
+
+            loadingText.innerHTML += messages[i] + "<br>";
+
+            if(messages[i].includes("stupidity")){
+
+                document.body.classList.add("shake");
+
+                setTimeout(()=>{
+                    document.body.classList.remove("shake");
+                },500);
+            }
+
+            i++;
+        }
+
+        if(width >= 100){
+
+            clearInterval(interval);
+
+            setTimeout(()=>{
+
+                switchScreen("loadingScreen","probabilityScreen");
+
+                probabilitySequence();
+
+            },1200);
+        }
+
+    },1200);
+}
+
+/* PROBABILITY */
+
+function probabilitySequence(){
+
+    const percent = document.getElementById("percent");
+
+    setTimeout(()=>{
+        percent.innerHTML = "3%";
+    },1000);
+
+    setTimeout(()=>{
+        percent.innerHTML = "wait...";
+    },2500);
+
+    setTimeout(()=>{
+        percent.innerHTML = "dancing video detected...";
+    },4000);
+
+    setTimeout(()=>{
+        percent.innerHTML = "89% ❤️";
+    },6000);
+
+    setTimeout(()=>{
+
+        switchScreen("probabilityScreen","videoScreen");
+
+        const video = document.getElementById("video");
+
+        video.play();
+
+    },7800);
+}
+
+/* VIDEO END */
+
+const video = document.getElementById("video");
+
+video.onended = function(){
+
+    switchScreen("videoScreen","endingScreen");
+};
+
+/* SWITCH SCREENS */
+
+function switchScreen(hide,show){
+
+    document.getElementById(hide).classList.remove("active");
+
+    document.getElementById(show).classList.add("active");
+}
+
+/* RUNAWAY BUTTON */
+
+const angryBtn = document.getElementById("angryBtn");
+
+angryBtn.addEventListener("mouseover",()=>{
+
+    const x = Math.random()*300 - 150;
+
+    const y = Math.random()*200 - 100;
+
+    angryBtn.style.transform = `translate(${x}px,${y}px)`;
+});
+
+</script>
+
+</body>
+</html>
